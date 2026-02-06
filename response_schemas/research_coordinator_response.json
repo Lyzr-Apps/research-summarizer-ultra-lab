@@ -1,0 +1,105 @@
+{
+  "agent_name": "Research Coordinator",
+  "agent_id": "698581e0f5dba64760ed7ed5",
+  "agent_purpose": "research_coordination",
+  "description": "Orchestrates research summarization workflow and aggregates all sub-agent outputs",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "paperDetails": {
+        "title": "string",
+        "authors": [
+          "string"
+        ],
+        "sourceUrl": "string"
+      },
+      "summary": {
+        "abstractSummary": "string",
+        "keyPoints": [
+          "string"
+        ],
+        "mainFindings": [
+          "string"
+        ],
+        "implications": [
+          "string"
+        ]
+      },
+      "citations": {
+        "apa": "string",
+        "mla": "string",
+        "chicago": "string"
+      },
+      "emailDelivery": {
+        "emailSent": "boolean",
+        "recipientEmail": "string",
+        "sentAt": "string"
+      }
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string",
+      "workflowSteps": [
+        "string"
+      ]
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "paperDetails": {
+        "title": "The Impact of AI Technologies on Modern Education",
+        "authors": [
+          "John Doe",
+          "Jane Smith"
+        ],
+        "sourceUrl": "https://example.com/research-paper"
+      },
+      "summary": {
+        "abstractSummary": "This paper explores the transformative effects of AI technologies on education, focusing on personalized learning and accessibility.",
+        "keyPoints": [
+          "AI enables personalized learning experiences for students.",
+          "Improves accessibility for students with disabilities.",
+          "Potential challenges include privacy concerns and the digital divide."
+        ],
+        "mainFindings": [
+          "Personalized AI tools significantly enhance student engagement.",
+          "Implementing AI in classrooms increases resource efficiency.",
+          "Educators need to be trained to effectively use AI technologies."
+        ],
+        "implications": [
+          "Schools should integrate AI to better support diverse learners.",
+          "Policymakers must address educational equity and data privacy.",
+          "Ongoing research is vital to evaluate long-term effects."
+        ]
+      },
+      "citations": {
+        "apa": "Doe, J., & Smith, J. (2023). The Impact of AI Technologies on Modern Education. Retrieved from https://example.com/research-paper",
+        "mla": "Doe, John, and Jane Smith. 'The Impact of AI Technologies on Modern Education.' 2023, https://example.com/research-paper.",
+        "chicago": "Doe, John, and Jane Smith. 'The Impact of AI Technologies on Modern Education.' 2023. https://example.com/research-paper."
+      },
+      "emailDelivery": {
+        "emailSent": true,
+        "recipientEmail": "recipient@example.com",
+        "sentAt": "2023-10-20T15:35:00Z"
+      }
+    },
+    "metadata": {
+      "agent_name": "Research Coordinator",
+      "timestamp": "2023-10-20T15:35:00Z",
+      "workflowSteps": [
+        "extraction",
+        "summarization",
+        "citation",
+        "email"
+      ]
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-02-06T05:56:43.696712",
+  "test_message_used": "Hello, provide a sample response",
+  "actual_test_response": {
+    "raw_text": "Here's the comprehensive summary and details for the paper titled \"Attention Is All You Need\":\n\n```json\n{\n  \"status\": \"success\",\n  \"result\": {\n    \"paperDetails\": {\n      \"title\": \"Attention Is All You Need\",\n      \"authors\": [\n        \"Ashish Vaswani\",\n        \"Noam Shazeer\",\n        \"Niki Parmar\",\n        \"Jakob Uszkoreit\",\n        \"Llion Jones\",\n        \"Aidan N. Gomez\",\n        \"Lukasz Kaiser\",\n        \"Illia Polosukhin\"\n      ],\n      \"sourceUrl\": \"https://arxiv.org/abs/2103.00020\"\n    },\n    \"summary\": {\n      \"abstractSummary\": \"The paper 'Attention Is All You Need' by Ashish Vaswani et al. presents the Transformer model, which uses self-attention mechanisms without reliance on recurrence or convolution, improving processing speed and capability for machine translation tasks. The Transformer outperforms existing models in terms of performance and efficiency.\",\n      \"keyPoints\": [\n        \"The Transformer model is based solely on self-attention mechanisms.\",\n        \"The model eliminates the need for recurrence and convolution.\",\n        \"It improves parallelization, speeding up processing times.\",\n        \"Transformers achieve state-of-the-art results in machine translation tasks.\",\n        \"Performance and accuracy are enhanced due to the self-attention mechanism.\",\n        \"Model complexity is reduced, making it more scalable.\",\n        \"Significantly reduces training time compared to traditional models.\"\n      ],\n      \"mainFindings\": [\n        \"The Transformer model achieves superior performance in translation tasks compared to previous architectures.\",\n        \"Self-attention enhances the model's ability to learn dependencies irrespective of their distance in input sequences.\",\n        \"Increased efficiency and scalability due to the lack of recurrent and convolutional layers.\"\n      ],\n      \"implications\": [\n        \"Entrepreneurs in AI-focused startups can leverage the Transformer model to build faster and more efficient natural language processing applications.\",\n        \"Businesses in machine translation services can improve their offerings with enhanced speed and accuracy using Transformer architecture.\",\n        \"Software development firms can utilize the scalable design of Transformers to tackle more complex language tasks without increased computational cost.\"\n      ]\n    },\n    \"citations\": {\n      \"apa\": \"Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, L., & Polosukhin, I. (2017). Attention is all you need. arXiv. https://arxiv.org/abs/2103.00020\",\n      \"mla\": \"Vaswani, Ashish, et al. \\\"Attention Is All You Need.\\\" arXiv, 2017, https://arxiv.org/abs/2103.00020.\",\n      \"chicago\": \"Vaswani, Ashish, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Lukasz Kaiser, and Illia Polosukhin. \\\"Attention Is All You Need.\\\" arXiv (2017). https://arxiv.org/abs/2103.00020.\"\n    },\n    \"emailDelivery\": {\n      \"emailSent\": false,\n      \"recipientEmail\": \"john.student@university.edu\",\n      \"sentAt\": null\n    }\n  },\n  \"metadata\": {\n    \"agent_name\": \"Research Coordinator\",\n    \"timestamp\": \"2023-11-28T21:16:43Z\",\n    \"workflowSteps\": [\"extraction\", \"summarization\", \"citation\", \"email\"]\n  }\n}\n```\n\n**Note:** Unfortunately, there was an issue with sending the email. You might want to ensure your email setup is working correctly or manually forward the details to the recipient."
+  },
+  "test_passed": false
+}

@@ -1,0 +1,46 @@
+{
+  "agent_name": "Citation Generator Agent",
+  "agent_id": "698581b7e17e33c11eed197b",
+  "agent_purpose": "citation_generation",
+  "description": "Generates properly formatted citations in APA, MLA, and Chicago styles",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "apa": "string",
+      "mla": "string",
+      "chicago": "string"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "apa": "Vaswani, A., et al. (2017). Attention Is All You Need. arXiv. https://arxiv.org/abs/1706.03762",
+      "mla": "Vaswani et al. \"Attention Is All You Need.\" arXiv, 2017, https://arxiv.org/abs/1706.03762.",
+      "chicago": "Vaswani, A., et al. \"Attention Is All You Need.\" arXiv (2017). https://arxiv.org/abs/1706.03762."
+    },
+    "metadata": {
+      "agent_name": "Citation Generator Agent",
+      "timestamp": "2023-10-06T12:00:00Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-02-06T05:55:31.970773",
+  "test_message_used": "Hello, provide a sample response",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "apa": "Vaswani, A., et al. (2017). Attention Is All You Need. arXiv. https://arxiv.org/abs/1706.03762",
+      "mla": "Vaswani et al. \"Attention Is All You Need.\" arXiv, 2017, https://arxiv.org/abs/1706.03762.",
+      "chicago": "Vaswani, A., et al. \"Attention Is All You Need.\" arXiv (2017). https://arxiv.org/abs/1706.03762."
+    },
+    "metadata": {
+      "agent_name": "Citation Generator Agent",
+      "timestamp": "2023-10-06T12:00:00Z"
+    }
+  },
+  "test_passed": true
+}

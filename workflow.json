@@ -1,0 +1,164 @@
+{
+  "workflow_name": "Academic Research Summarizer",
+  "description": "Manager-Subagent pattern for orchestrating research paper summarization with extraction, analysis, citation generation, and email delivery",
+  "pattern": "manager_subagent",
+  "nodes": [
+    {
+      "id": "input_node",
+      "type": "Input",
+      "label": "Research Paper URL Input",
+      "nodeCategory": "input"
+    },
+    {
+      "id": "research_coordinator",
+      "type": "Agent",
+      "label": "Research Coordinator Manager",
+      "nodeCategory": "agent",
+      "agent_id": "698581e0f5dba64760ed7ed5",
+      "agent_name": "Research Coordinator",
+      "agent_type": "manager"
+    },
+    {
+      "id": "content_extraction_agent",
+      "type": "Agent",
+      "label": "Content Extraction Agent",
+      "nodeCategory": "agent",
+      "agent_id": "69858193c613a65b3c419388",
+      "agent_name": "Content Extraction Agent",
+      "agent_type": "sub_agent"
+    },
+    {
+      "id": "research_summarizer_agent",
+      "type": "Agent",
+      "label": "Research Summarizer Agent",
+      "nodeCategory": "agent",
+      "agent_id": "698581a50ee88347863f06fd",
+      "agent_name": "Research Summarizer Agent",
+      "agent_type": "sub_agent"
+    },
+    {
+      "id": "citation_generator_agent",
+      "type": "Agent",
+      "label": "Citation Generator Agent",
+      "nodeCategory": "agent",
+      "agent_id": "698581b7e17e33c11eed197b",
+      "agent_name": "Citation Generator Agent",
+      "agent_type": "sub_agent"
+    },
+    {
+      "id": "email_composer_agent",
+      "type": "Agent",
+      "label": "Email Composer Agent",
+      "nodeCategory": "agent",
+      "agent_id": "698581c9b90162af337b1dde",
+      "agent_name": "Email Composer Agent",
+      "agent_type": "sub_agent"
+    },
+    {
+      "id": "output_node",
+      "type": "Output",
+      "label": "Research Summary Output",
+      "nodeCategory": "end"
+    }
+  ],
+  "edges": [
+    {
+      "source": "input_node",
+      "target": "research_coordinator"
+    },
+    {
+      "source": "research_coordinator",
+      "target": "content_extraction_agent"
+    },
+    {
+      "source": "research_coordinator",
+      "target": "research_summarizer_agent"
+    },
+    {
+      "source": "research_coordinator",
+      "target": "citation_generator_agent"
+    },
+    {
+      "source": "research_coordinator",
+      "target": "email_composer_agent"
+    },
+    {
+      "source": "content_extraction_agent",
+      "target": "output_node"
+    },
+    {
+      "source": "research_summarizer_agent",
+      "target": "output_node"
+    },
+    {
+      "source": "citation_generator_agent",
+      "target": "output_node"
+    },
+    {
+      "source": "email_composer_agent",
+      "target": "output_node"
+    }
+  ],
+  "agents": {
+    "manager": {
+      "agent_id": "698581e0f5dba64760ed7ed5",
+      "name": "Research Coordinator",
+      "description": "Orchestrates the research summarization workflow, coordinates sub-agents for extraction, analysis, and citation generation, aggregates final structured output",
+      "model": "gpt-4o",
+      "provider": "OpenAI",
+      "temperature": 0.3,
+      "managed_agents": [
+        "69858193c613a65b3c419388",
+        "698581a50ee88347863f06fd",
+        "698581b7e17e33c11eed197b",
+        "698581c9b90162af337b1dde"
+      ]
+    },
+    "sub_agents": [
+      {
+        "agent_id": "69858193c613a65b3c419388",
+        "name": "Content Extraction Agent",
+        "description": "Fetches and parses academic paper content from URLs, extracts title, authors, abstract, methodology, results, and conclusion sections",
+        "model": "gpt-4o",
+        "provider": "OpenAI",
+        "temperature": 0.2,
+        "tools": ["Web Scraping"]
+      },
+      {
+        "agent_id": "698581a50ee88347863f06fd",
+        "name": "Research Summarizer Agent",
+        "description": "Analyzes extracted content to generate concise abstract summary, 5-7 key points, main findings, and practical implications for entrepreneurs",
+        "model": "gpt-4o",
+        "provider": "OpenAI",
+        "temperature": 0.4,
+        "tools": []
+      },
+      {
+        "agent_id": "698581b7e17e33c11eed197b",
+        "name": "Citation Generator Agent",
+        "description": "Creates properly formatted citations in APA, MLA, and Chicago styles from paper metadata",
+        "model": "gpt-4o",
+        "provider": "OpenAI",
+        "temperature": 0.1,
+        "tools": []
+      },
+      {
+        "agent_id": "698581c9b90162af337b1dde",
+        "name": "Email Composer Agent",
+        "description": "Formats the aggregated summary into a professional, scannable email structure and sends via Gmail to specified recipient",
+        "model": "gpt-4o",
+        "provider": "OpenAI",
+        "temperature": 0.3,
+        "tools": ["Gmail"],
+        "integrations": [
+          {
+            "tool_name": "gmail",
+            "tool_source": "composio",
+            "action_names": ["GMAIL_SEND_EMAIL"]
+          }
+        ]
+      }
+    ]
+  },
+  "trigger": "Summarize & Send on Main Dashboard"
+}

@@ -1,0 +1,61 @@
+{
+  "workflow_name": "Academic Research Summarizer",
+  "pattern": "manager_subagent",
+  "created_at": "2026-02-06T00:00:00Z",
+  "agents": {
+    "manager": {
+      "agent_id": "698581e0f5dba64760ed7ed5",
+      "name": "Research Coordinator",
+      "type": "manager",
+      "model": "gpt-4o",
+      "provider": "OpenAI",
+      "temperature": 0.3
+    },
+    "sub_agents": [
+      {
+        "agent_id": "69858193c613a65b3c419388",
+        "name": "Content Extraction Agent",
+        "type": "sub_agent",
+        "model": "gpt-4o",
+        "provider": "OpenAI",
+        "temperature": 0.2,
+        "purpose": "content_extraction"
+      },
+      {
+        "agent_id": "698581a50ee88347863f06fd",
+        "name": "Research Summarizer Agent",
+        "type": "sub_agent",
+        "model": "gpt-4o",
+        "provider": "OpenAI",
+        "temperature": 0.4,
+        "purpose": "research_summarization"
+      },
+      {
+        "agent_id": "698581b7e17e33c11eed197b",
+        "name": "Citation Generator Agent",
+        "type": "sub_agent",
+        "model": "gpt-4o",
+        "provider": "OpenAI",
+        "temperature": 0.1,
+        "purpose": "citation_generation"
+      },
+      {
+        "agent_id": "698581c9b90162af337b1dde",
+        "name": "Email Composer Agent",
+        "type": "sub_agent",
+        "model": "gpt-4o",
+        "provider": "OpenAI",
+        "temperature": 0.3,
+        "purpose": "email_composition",
+        "integrations": ["gmail"]
+      }
+    ]
+  },
+  "workflow_sequence": [
+    "Content Extraction Agent",
+    "Research Summarizer Agent",
+    "Citation Generator Agent",
+    "Email Composer Agent"
+  ],
+  "trigger": "Summarize & Send on Main Dashboard"
+}
